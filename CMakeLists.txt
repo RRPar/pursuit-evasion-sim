@@ -6,7 +6,7 @@ project(pursuit_evasion_sim CXX)
 
 #Force compiler to use C++20, nothing older
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #searches for the libeigen3-dev, if not found, everything stops
 find_package(Eigen3 REQUIRED)
