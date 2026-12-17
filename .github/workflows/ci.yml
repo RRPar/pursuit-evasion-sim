@@ -1,0 +1,26 @@
+#give pipeline a title
+name: C++ Build & Sim CI
+#do things when things happen
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+        #pulls repo onto github cloud server
+    - uses: actions/checkout@v4
+        #installs exact tools i installed locally
+    - name: Install dependencies
+      run: sudo apt-get update && sudo apt-get install -y cmake g++ libeigen3-dev
+        #Build's the program
+    - name: Configure and Build
+      run: cmake -B build && cmake --build build
+        #verifies the compiled binary executes properly
+    - name: Run Simulation
+      run: ./build/sim
