@@ -17,7 +17,7 @@ int main(){
 
     Python's text loader skips the first text line and only reads numbers.
   */
-  file << "t, tx, ty, ix, iy\n";
+  file << "t, tx, ty, ix, iy, tv, iv\n";
 
   //Initalization
   //Simulated clock
@@ -48,16 +48,16 @@ int main(){
     los = target_pos - interceptor_pos;
     //Calculate scalar Euclidean distance (magnitude of LoS vector) in meters
     dist_between = los.norm();
+    //Uses the unit vector(.normalized()) and interceptor speed to calculate new interceptor velocity vector;
+    interceptor_vel = los.normalized() * interceptor_speed;
     //Log current timestep state
-    file << t << "," << target_pos.x() << "," << target_pos.y() << "," << interceptor_pos.x() << "," << interceptor_pos.y() << '\n';
+    file << t << "," << target_pos.x() << "," << target_pos.y() << "," << interceptor_pos.x() << "," << interceptor_pos.y() << "," << target_vel.norm() << "," << interceptor_vel.norm() << '\n';
     //Check if interceptor entered the hit radius
     if (dist_between <= hit_radius){
       //Print time it took and final miss distance before exiting the loop
       std::cout << "Hit at t = " << t << "s, distance = " << dist_between << "m\n";
       break;
     }
-    //Uses the unit vector(.normalized()) and interceptor speed to calculate new interceptor velocity vector;
-    interceptor_vel = los.normalized() * interceptor_speed;
     //Advance the target's position using forward Euler numerical integration (x = prev x + v*dt)
     target_pos += target_vel * dt;
     //Advance the interceptor's position using forward Euler numerical integration

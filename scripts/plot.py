@@ -25,18 +25,18 @@ plt.plot(tx, ty, "r--", label="Target (20 m/s)")
 plt.plot(ix, iy, "b-", linewidth=2, label="Interceptor (35 m/s)")
 
 # Starting points
-plt.scatter(tx[0], ty[0], "X")
-plt.scatter(ix[0], iy[0], "X")
+plt.scatter(tx[0], ty[0], marker="X", s=100, label="Target Start")
+plt.scatter(ix[0], iy[0], marker="X", s=100, label="Interceptor Start")
 
 # Final interception points
-plt.scatter(tx[-1], ty[-1], "X")
-plt.scatter(ix[-1], iy[-1], "X")
+plt.scatter(tx[-1], ty[-1], marker="X", s=100, label="Target End")
+plt.scatter(ix[-1], iy[-1], marker="X", s=100, label="Interceptor End")
 
 # prevents Matplotlib from stretching the X and Y axis, making turns look
 # sharper or flatter then they actually are.
 plt.axis("equal")
 
-# making labels and grid
+# making labels and fixing aspect ratio
 plt.xlabel("X Position (m)")
 plt.ylabel("Y Position (m)")
 plt.title("Week 1: First 2D Pure Pursuit Engagement")
@@ -46,5 +46,5 @@ plt.legend()
 # Save to disk
 plt.savefig("week1_first_pursuit.png", dpi=150)
 
-# Display Live
+# Display Image
 plt.show()
