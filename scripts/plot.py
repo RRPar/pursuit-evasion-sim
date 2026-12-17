@@ -14,15 +14,17 @@ tx = data[:, 1]
 ty = data[:, 2]
 ix = data[:, 3]
 iy = data[:, 4]
+tv = data[:, 5]
+iv = data[:, 6]
 
 # Set size of plot
 plt.figure(figsize=(8, 6))
 
 # Draw target trajectory
-plt.plot(tx, ty, "r--", label="Target (20 m/s)")
+plt.plot(tx, ty, "r--", label=f"Target ({tv[-1]:.1f} m/s)")
 
 # Draw interceptor trajectory
-plt.plot(ix, iy, "b-", linewidth=2, label="Interceptor (35 m/s)")
+plt.plot(ix, iy, "b-", linewidth=2, label=f"Interceptor ({iv[-1]:.1f} m/s)")
 
 # Starting points
 plt.scatter(tx[0], ty[0], marker="X", s=100, label="Target Start")
