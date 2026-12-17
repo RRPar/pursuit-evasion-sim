@@ -1,0 +1,50 @@
+"""Visualizes 2D target and interceptor trajectories and traj_2d.csv."""
+
+# Import NumPy for CSV array loading
+import numpy as np
+# Import MatPlotLib for 2D trajectory plotting
+import matplotlib.pyplot as plt
+
+# array = load data from CSV without commas and skipping the first row
+data = np.loadtxt("traj_2d.csv", delimiter=",", skiprows=1)
+
+# Slice columns into seperate 1D arrays
+t = data[:, 0]
+tx = data[:, 1]
+ty = data[:, 2]
+ix = data[:, 3]
+iy = data[:, 4]
+
+# Set size of plot
+plt.figure(figsize=(8, 6))
+
+# Draw target trajectory
+plt.plot(tx, ty, "r--", label="Target (20 m/s)")
+
+# Draw interceptor trajectory
+plt.plot(ix, iy, "b-", linewidth=2, label="Interceptor (35 m/s)")
+
+# Starting points
+plt.scatter(tx[0], ty[0], "X")
+plt.scatter(ix[0], iy[0], "X")
+
+# Final interception points
+plt.scatter(tx[-1], ty[-1], "X")
+plt.scatter(ix[-1], iy[-1], "X")
+
+# prevents Matplotlib from stretching the X and Y axis, making turns look
+# sharper or flatter then they actually are.
+plt.axis("equal")
+
+# making labels and grid
+plt.xlabel("X Position (m)")
+plt.ylabel("Y Position (m)")
+plt.title("Week 1: First 2D Pure Pursuit Engagement")
+plt.grid(True)
+plt.legend()
+
+# Save to disk
+plt.savefig("week1_first_pursuit.png", dpi=150)
+
+# Display Live
+plt.show()
